@@ -1,0 +1,102 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2020": true,
+    "node": false,
+    "jquery": false
+  },
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module"
+  },
+  "plugins": ["@typescript-eslint", "import"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:import/recommended",
+    "plugin:import/typescript",
+    "prettier"
+  ],
+  "globals": {
+    "CQ": "readonly",
+    "Granite": "readonly",
+    "Coral": "readonly"
+  },
+  "ignorePatterns": [
+    "dist/",
+    "node/",
+    "node_modules/",
+    "**/*.min.js",
+    "../ui.apps/src/main/content/jcr_root/apps/**/clientlibs/**"
+  ],
+  "rules": {
+    "no-console": ["error", { "allow": ["warn", "error"] }],
+    "no-alert": "error",
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-new-func": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "eqeqeq": ["error", "always"],
+    "curly": ["error", "all"],
+    "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "CallExpression[callee.object.name='document'][callee.property.name='write']",
+        "message": "document.write breaks AEM dispatcher cache and async clientlib loading."
+      },
+      {
+        "selector": "CallExpression[callee.object.name='document'][callee.property.name='writeln']",
+        "message": "document.writeln is forbidden — same reasons as document.write."
+      }
+    ],
+
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "window",
+        "property": "eval",
+        "message": "Use of window.eval is forbidden."
+      }
+    ],
+
+    "no-restricted-globals": [
+      "error",
+      { "name": "process", "message": "process is a Node global; not available in the browser bundle." },
+      { "name": "Buffer", "message": "Buffer is a Node global; use Uint8Array in browser code." },
+      { "name": "__dirname", "message": "Node-only — webpack will fail in production builds." },
+      { "name": "__filename", "message": "Node-only — webpack will fail in production builds." }
+    ],
+
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          { "group": ["fs", "path", "child_process", "os", "crypto"], "message": "Node built-ins are not available in the AEM clientlib bundle." }
+        ]
+      }
+    ],
+
+    "import/no-unresolved": "off",
+    "import/order": ["warn", {
+      "groups": ["builtin", "external", "internal", "parent", "sibling", "index"],
+      "newlines-between": "always"
+    }]
+  },
+  "overrides": [
+    {
+      "files": ["*.config.js", "webpack.*.js", "clientlib.config.js"],
+      "env": { "node": true, "browser": false },
+      "rules": {
+        "no-restricted-globals": "off",
+        "no-restricted-imports": "off",
+        "@typescript-eslint/no-var-requires": "off"
+      }
+    }
+  ]
+}

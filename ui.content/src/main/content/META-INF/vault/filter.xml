@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/mainevent" mode="merge"/>
+    <filter root="/content/mainevent" mode="merge"/>
+    <filter root="/content/dam/mainevent" mode="merge">
+        <exclude pattern="/content/dam/mainevent(/.*)?"/>
+        <include pattern="/content/dam/mainevent/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/mainevent/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/mainevent" mode="merge"/>
+</workspaceFilter>

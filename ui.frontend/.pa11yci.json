@@ -1,0 +1,29 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "runners": ["axe"],
+    "timeout": 30000,
+    "wait": 1000,
+    "ignore": [
+      ".cq-Overlay",
+      ".cq-Placeholder",
+      "#ContextHubSurface",
+      "[data-emptytext]"
+    ],
+    "chromeLaunchConfig": {
+      "args": ["--no-sandbox"]
+    },
+    "reporter": "cli"
+  },
+  "urls": [
+    "http://localhost:4503/",
+    "http://localhost:4503/en/articles/sample.html",
+    {
+      "url": "http://localhost:4503/en/campaigns/sample.html",
+      "ignore": [
+        "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Fail"
+      ]
+    }
+  ],
+  "threshold": 0
+}

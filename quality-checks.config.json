@@ -1,0 +1,62 @@
+{
+  "project": {
+    "rootDir": ".",
+    "mavenModule": ".",
+    "coreModule": "core",
+    "frontendModule": "ui.frontend",
+    "mavenProfiles": []
+  },
+  "sonar": {
+    "enabled": false,
+    "projectKey": "YOUR_SONAR_PROJECT_KEY",
+    "organization": "YOUR_SONAR_ORG",
+    "token": "${SONAR_TOKEN}"
+  },
+  "aem": {
+    "publishUrl": "http://localhost:4503",
+    "authorUrl": "http://localhost:4502"
+  },
+  "pages": [
+    "/",
+    "/en/articles/sample.html",
+    "/en/campaigns/sample.html"
+  ],
+  "thresholds": {
+    "maven": {
+      "failOnCheckstyleViolation": true,
+      "failOnSpotBugsViolation": true,
+      "failOnPmdViolation": true,
+      "minLineCoverage": 70,
+      "minBranchCoverage": 60
+    },
+    "sonar": {
+      "failOnQualityGateError": true
+    },
+    "frontend": {
+      "failOnEslintError": true,
+      "failOnStylelintError": true
+    },
+    "lighthouse": {
+      "performance": 0.70,
+      "accessibility": 0.90,
+      "bestPractices": 0.85,
+      "seo": 0.85
+    },
+    "budgets": {
+      "lcp": 2500,
+      "cls": 0.10,
+      "inp": 200,
+      "tbt": 300
+    },
+    "seo": {
+      "titleMinChars": 30,
+      "titleMaxChars": 60,
+      "descMinChars": 70,
+      "descMaxChars": 155
+    }
+  },
+  "reports": {
+    "outputDir": "./reports",
+    "openLighthouseOnComplete": true
+  }
+}

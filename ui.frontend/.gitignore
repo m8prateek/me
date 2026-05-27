@@ -1,0 +1,8 @@
+node/
+node_modules/
+dist/
+target/
+
+# Local audit reports
+reports/
+.lighthouseci/

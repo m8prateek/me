@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/3.0.0">
+
+    <!--
+        Suppression strategy: match by ANNOTATION at the top level (whatever element
+        the annotation is on — field, method, parameter, class). This is the syntax
+        SpotBugs 4.x accepts; the older nested <Field><Annotation/></Field> form
+        requires a name= attribute on <Field> and fails to parse otherwise.
+    -->
+
+    <!-- ====================================================================== -->
+    <!-- Sling Models — framework-injected fields look "unwritten" to SpotBugs. -->
+    <!-- ====================================================================== -->
+    <Match>
+        <Or>
+            <Annotation name="javax.inject.Inject"/>
+            <Annotation name="org.apache.sling.models.annotations.injectorspecific.ValueMapValue"/>
+            <Annotation name="org.apache.sling.models.annotations.injectorspecific.ChildResource"/>
+            <Annotation name="org.apache.sling.models.annotations.injectorspecific.Self"/>
+            <Annotation name="org.apache.sling.models.annotations.injectorspecific.SlingObject"/>
+            <Annotation name="org.apache.sling.models.annotations.injectorspecific.OSGiService"/>
+            <Annotation name="org.apache.sling.models.annotations.injectorspecific.ScriptVariable"/>
+        </Or>
+        <Bug pattern="UWF_UNWRITTEN_FIELD,UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR,NP_UNWRITTEN_FIELD,URF_UNREAD_FIELD,SS_SHOULD_BE_STATIC,UWF_NULL_FIELD"/>
+    </Match>
+
+    <!-- ====================================================================== -->
+    <!-- OSGi DS — @Reference fields are bound by SCR, not by Java code.        -->
+    <!-- ====================================================================== -->
+    <Match>
+        <Annotation name="org.osgi.service.component.annotations.Reference"/>
+        <Bug pattern="UWF_UNWRITTEN_FIELD,UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR,NP_UNWRITTEN_FIELD,URF_UNREAD_FIELD"/>
+    </Match>
+
+    <!-- ====================================================================== -->
+    <!-- Framework-invoked lifecycle methods.                                   -->
+    <!-- ====================================================================== -->
+    <Match>
+        <Or>
+            <Annotation name="javax.annotation.PostConstruct"/>
+            <Annotation name="org.osgi.service.component.annotations.Activate"/>
+            <Annotation name="org.osgi.service.component.annotations.Deactivate"/>
+            <Annotation name="org.osgi.service.component.annotations.Modified"/>
+        </Or>
+        <Bug pattern="UPM_UNCALLED_PRIVATE_METHOD,UMAC_UNCALLABLE_METHOD_OF_ANONYMOUS_CLASS"/>
+    </Match>
+
+    <!-- ====================================================================== -->
+    <!-- Sling Models expose collections directly by design.                    -->
+    <!-- ====================================================================== -->
+    <Match>
+        <Class>
+            <Annotation name="org.apache.sling.models.annotations.Model"/>
+        </Class>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,MS_EXPOSE_REP"/>
+    </Match>
+
+    <!-- Servlets close ResourceResolver through SlingHttpServletRequest — SpotBugs
+         can't track close through the adaptTo() boundary. -->
+    <Match>
+        <Class name="~.*\.servlets\..*"/>
+        <Bug pattern="OBL_UNSATISFIED_OBLIGATION"/>
+    </Match>
+
+    <!-- Test code and generated sources. -->
+    <Match>
+        <Source name="~.*[/\\]src[/\\]test[/\\].*"/>
+    </Match>
+    <Match>
+        <Source name="~.*[/\\]target[/\\]generated-sources[/\\].*"/>
+    </Match>
+</FindBugsFilter>

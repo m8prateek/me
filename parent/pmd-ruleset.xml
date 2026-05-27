@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<ruleset name="mainevent-core-ruleset"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0
+                             https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>AEM Cloud Service core module ruleset</description>
+
+    <rule ref="category/java/bestpractices.xml">
+        <exclude name="UnusedPrivateField"/>
+        <exclude name="UnusedPrivateMethod"/>
+        <exclude name="UnusedFormalParameter"/>
+        <exclude name="GuardLogStatement"/>
+        <exclude name="JUnitTestsShouldIncludeAssert"/>
+        <!-- Single-method interfaces don't always benefit from @FunctionalInterface -->
+        <exclude name="ImplicitFunctionalInterface"/>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml">
+        <exclude name="AtLeastOneConstructor"/>
+        <exclude name="OnlyOneReturn"/>
+        <exclude name="ShortVariable"/>
+        <exclude name="LongVariable"/>
+        <exclude name="CommentDefaultAccessModifier"/>
+        <exclude name="DefaultPackage"/>
+        <!-- Cosmetic preferences that conflict with idiomatic OSGi / AEM patterns -->
+        <exclude name="MethodArgumentCouldBeFinal"/>
+        <exclude name="LocalVariableCouldBeFinal"/>
+        <exclude name="FieldDeclarationsShouldBeAtStartOfClass"/>
+        <exclude name="UnnecessaryModifier"/>
+        <!-- OSGi @AttributeDefinition methods use underscore names (scheduler_expression
+             maps to property scheduler.expression). -->
+        <exclude name="MethodNamingConventions"/>
+    </rule>
+
+    <rule ref="category/java/design.xml">
+        <exclude name="LawOfDemeter"/>
+        <exclude name="LoosePackageCoupling"/>
+        <exclude name="DataClass"/>
+        <exclude name="TooManyFields"/>
+        <exclude name="ExcessiveImports"/>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml">
+        <exclude name="BeanMembersShouldSerialize"/>
+        <exclude name="AvoidFieldNameMatchingMethodName"/>
+        <exclude name="MissingSerialVersionUID"/>
+        <exclude name="AvoidLiteralsInIfCondition"/>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml">
+        <exclude name="DoNotUseThreads"/>
+    </rule>
+
+    <rule ref="category/java/performance.xml"/>
+    <rule ref="category/java/security.xml"/>
+
+    <rule name="ForbidLegacyAEMAPIs"
+          language="java"
+          message="API not allowed on AEM as a Cloud Service."
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Blocks APIs that are deprecated or unsupported on AEMaaCS.</description>
+        <priority>2</priority>
+        <properties>
+            <property name="xpath">
+                <value>
+<![CDATA[
+//ImportDeclaration[
+   @ImportedName = 'com.day.cq.dam.api.AssetManager' or
+   @ImportedName = 'org.apache.sling.commons.scheduler.Scheduler' or
+   @ImportedName = 'javax.jcr.observation.EventListener' or
+   @ImportedName = 'org.osgi.service.event.EventHandler'
+]
+]]>
+                </value>
+            </property>
+        </properties>
+    </rule>
+</ruleset>
